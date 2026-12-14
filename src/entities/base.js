@@ -102,7 +102,10 @@ export function makeEntity(name) {
     },
     async bulkCreate(list = []) {
       const email = await currentEmail();
-      const rows = list.map((d) => ({ ...toRow(name, d), created_by: d?.created_by || email }));
+      const raw = list.map((d) => ({ ...toRow(name, d), created_by: d?.created_by || email }));
+      // O Supabase exige as mesmas chaves em todas as linhas de um envio em lote
+      const keys = [...new Set(raw.flatMap(Object.keys))];
+      const rows = raw.map((r) => Object.fromEntries(keys.map((k) => [k, r[k] ?? (k === 'extra' ? {} : null)])));
       const { data, error } = await supabase.from(table).insert(rows).select();
       if (error) throw error;
       return (data || []).map(fromRow);

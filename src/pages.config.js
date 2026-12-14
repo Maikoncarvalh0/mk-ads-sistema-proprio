@@ -16,6 +16,7 @@ import GoogleCallback from './pages/GoogleCallback';
 import MapaMental from './pages/MapaMental';
 import GestaoClientes from './pages/GestaoClientes';
 import Equipe from './pages/Equipe';
+import ConectarClaude from './pages/ConectarClaude';
 
 export const PAGES = {
     "Dashboard": Dashboard,
@@ -34,6 +35,7 @@ export const PAGES = {
     "MapaMental": MapaMental,
     "GestaoClientes": GestaoClientes,
     "Equipe": Equipe,
+    "ConectarClaude": ConectarClaude,
 }
 
 export const pagesConfig = {

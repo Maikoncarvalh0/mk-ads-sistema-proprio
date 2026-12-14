@@ -46,7 +46,10 @@ export const AuthProvider = ({ children }) => {
   };
 
   const navigateToLogin = () => {
-    if (window.location.pathname !== '/login') window.location.href = '/login';
+    if (window.location.pathname !== '/login') {
+      const back = window.location.pathname + window.location.search;
+      window.location.href = back && back !== '/' ? `/login?next=${encodeURIComponent(back)}` : '/login';
+    }
   };
 
   return (

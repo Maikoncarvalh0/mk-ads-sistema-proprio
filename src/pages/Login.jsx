@@ -2,6 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
 // Tela de login no padrão da capa da proposta MK Ads 2027
+// Para onde voltar depois de entrar (ex.: tela de autorização do Claude). Só caminhos internos.
+function nextPath() {
+  const n = new URLSearchParams(window.location.search).get('next') || '/';
+  return n.startsWith('/') && !n.startsWith('//') ? n : '/';
+}
+
 export default function Login() {
   const [mode, setMode] = useState('entrar'); // 'entrar' | 'criar' | 'esqueci' | 'nova'
   const [name, setName] = useState('');
@@ -26,22 +32,22 @@ export default function Login() {
       if (mode === 'entrar') {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        window.location.href = '/';
+        window.location.href = nextPath();
       } else if (mode === 'criar') {
         if (password.length < 8) throw new Error('A senha precisa ter pelo menos 8 caracteres.');
         const { data, error } = await supabase.auth.signUp({
           email, password,
-          options: { data: { full_name: name }, emailRedirectTo: `${window.location.origin}/login` },
+          options: { data: { full_name: name }, emailRedirectTo: `${window.location.origin}/login${window.location.search}` },
         });
         if (error) throw error;
-        if (data?.session) { window.location.href = '/'; return; }
+        if (data?.session) { window.location.href = nextPath(); return; }
         setMsg({ ok: true, text: 'Conta criada. Confirme pelo link que enviamos para o seu e-mail e depois entre.' });
         setMode('entrar');
       } else if (mode === 'nova') {
         if (password.length < 8) throw new Error('A senha precisa ter pelo menos 8 caracteres.');
         const { error } = await supabase.auth.updateUser({ password });
         if (error) throw error;
-        window.location.href = '/';
+        window.location.href = nextPath();
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/login` });
         if (error) throw error;

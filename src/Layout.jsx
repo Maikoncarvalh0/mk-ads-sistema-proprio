@@ -25,6 +25,7 @@ import {
   DollarSign,
   Settings,
   Camera,
+  Sparkles,
   Bell,
   Search,
   ChevronDown,
@@ -381,9 +382,10 @@ export default function Layout({ children, currentPageName }) {
               <SidebarGroup>
                 <SidebarGroupContent>
                   <SidebarMenu className="space-y-0.5">
-                    {[...navGroups, ...(user?.role === 'admin' ? [{ label: 'Conta', items: [
-                      { title: 'Equipe', url: createPageUrl('Equipe'), icon: Users, badge: pendingCount },
-                    ] }] : [])].map((group, gi) => (
+                    {[...navGroups, { label: 'Conta', items: [
+                      { title: 'Conectar Claude', url: createPageUrl('ConectarClaude'), icon: Sparkles },
+                      ...(user?.role === 'admin' ? [{ title: 'Equipe', url: createPageUrl('Equipe'), icon: Users, badge: pendingCount }] : []),
+                    ] }].map((group, gi) => (
                       <div key={group.label} className="mb-1">
                         <p className="mk-nav-group">
                           <span className="n">{String(gi + 1).padStart(2, '0')}</span> {group.label}
