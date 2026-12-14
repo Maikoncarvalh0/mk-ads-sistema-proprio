@@ -13,7 +13,8 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 const priorityLabels = { low: "Baixa", medium: "Média", high: "Alta", urgent: "Urgente" };
-import { DEFAULT_CATEGORIES as categoryLabels, normalizeCategory } from "@/lib/taskCategories";
+import { DEFAULT_CATEGORIES as categoryLabels, normalizeCategory, categoryColor } from "@/lib/taskCategories";
+const CatDot = ({ v }) => <span className="inline-block mr-2 align-middle rounded-full" style={{ width: 8, height: 8, background: categoryColor(v) }} />;
 
 export default function TaskModal({ isOpen, onClose, onSave, task, users, clients, subscriptions, customCategories = [] }) {
     const [newCategoryMode, setNewCategoryMode] = useState(false);
@@ -307,12 +308,12 @@ export default function TaskModal({ isOpen, onClose, onSave, task, users, client
                                 <SelectContent style={{ background: "rgba(17,18,22,0.97)", backdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.10)" }}>
                                     {Object.entries(categoryLabels).map(([value, label]) => (
                                         <SelectItem key={value} value={value} className="text-white hover:bg-white/10">
-                                            {label}
+                                            <CatDot v={value} />{label}
                                         </SelectItem>
                                     ))}
                                     {[...new Set([...customCategories, ...(currentTask.category && !categoryLabels[currentTask.category] ? [currentTask.category] : [])])].map((c) => (
                                         <SelectItem key={"c-" + c} value={c} className="text-white hover:bg-white/10">
-                                            {c}
+                                            <CatDot v={c} />{c}
                                         </SelectItem>
                                     ))}
                                     <div className="my-1 h-px bg-white/10" />

@@ -13,7 +13,7 @@ const priorityColors = {
   urgent: { dot: "#ff605c", dot2: "#f87171", dot3: "#fca5a5", badge: "rgba(248,113,113,0.15)", text: "rgba(252,165,165,0.90)", label: "Urgente", glow: "rgba(248,113,113,0.18)" },
 };
 
-import { categoryLabel } from "@/lib/taskCategories";
+import { categoryLabel, categoryBadgeStyle } from "@/lib/taskCategories";
 
 // Evita problema de fuso: "2024-03-20" interpretado como UTC vira dia anterior no Brasil
 const parseLocalDate = (dateStr) => {
@@ -140,9 +140,7 @@ export default function TaskCard({ task, onEdit, onDelete }) {
               fontWeight: 500,
               padding: '2px 8px',
               borderRadius: 20,
-              background: 'rgba(255,255,255,0.06)',
-              color: 'rgba(255,255,255,0.45)',
-              border: '1px solid rgba(255,255,255,0.10)',
+              ...categoryBadgeStyle(task.category),
             }}>
               {categoryLabel(task.category)}
             </span>
