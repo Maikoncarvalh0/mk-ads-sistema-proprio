@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import TaskCard from "../components/tasks/TaskCard";
 import TaskModal from "../components/tasks/TaskModal";
+import { customCategoriesFrom } from "@/lib/taskCategories";
 import ConfirmationModal from "../components/shared/ConfirmationModal";
 import VoiceAssistantModal from "../components/tasks/VoiceAssistantModal";
 import withAuth from '../components/auth/withAuth';
@@ -450,7 +451,7 @@ Equipe MK ADS
                     <Select value={filters.category} onValueChange={v => setFilters(prev => ({ ...prev, category: v }))}>
                         <SelectTrigger style={mkSelectStyle}><SelectValue placeholder="Categoria" /></SelectTrigger>
                         <SelectContent style={mkSelectContent}>
-                            {[['all','Todas'],['social_media','Mídias Sociais'],['advertising','Tráfego Pago'],['design','Design'],['customer_service','Atendimento'],['prospecting','Prospecção'],['video_editing','Edição de Vídeo'],['other','Outro']].map(([v,l]) => <SelectItem key={v} value={v} style={mkSelectItem}>{l}</SelectItem>)}
+                            {[['all','Todas'],['social_media','Mídias Sociais'],['advertising','Tráfego Pago'],['design','Design'],['customer_service','Atendimento'],['prospecting','Prospecção'],['video_editing','Edição de Vídeo'],['other','Outro'], ...customCategoriesFrom(tasks).map(c => [c, c])].map(([v,l]) => <SelectItem key={v} value={v} style={mkSelectItem}>{l}</SelectItem>)}
                         </SelectContent>
                     </Select>
                     <Select value={filters.assignee} onValueChange={v => setFilters(prev => ({ ...prev, assignee: v }))}>
@@ -579,7 +580,7 @@ Equipe MK ADS
                 </DragDropContext>
             </div>
 
-            <TaskModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onSave={handleSaveTask} task={selectedTask} users={users} clients={clients} subscriptions={subscriptions} />
+            <TaskModal customCategories={customCategoriesFrom(tasks)} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onSave={handleSaveTask} task={selectedTask} users={users} clients={clients} subscriptions={subscriptions} />
             <ConfirmationModal isOpen={isDeleteModalOpen} onClose={() => setIsDeleteModalOpen(false)} onConfirm={handleConfirmDelete} title="Excluir Tarefa" description="Tem certeza que deseja excluir esta tarefa? Esta ação não pode ser desfeita." />
             <ConfirmationModal isOpen={isClearCompletedModalOpen} onClose={() => setIsClearCompletedModalOpen(false)} onConfirm={handleConfirmClearCompleted} title="Limpar Tarefas Concluídas" description="Tem certeza que deseja excluir PERMANENTEMENTE todas as tarefas da coluna 'Concluídos'? Esta ação não pode ser desfeita." confirmText="Sim, limpar tudo" />
             <VoiceAssistantModal isOpen={isVoiceModalOpen} onClose={() => setIsVoiceModalOpen(false)} onConfirm={handleVoiceCommand} clients={clients} users={users} />

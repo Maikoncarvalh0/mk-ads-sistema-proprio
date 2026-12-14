@@ -13,9 +13,11 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 const priorityLabels = { low: "Baixa", medium: "Média", high: "Alta", urgent: "Urgente" };
-const categoryLabels = { social_media: "Mídias Sociais", advertising: "Tráfego Pago", design: "Design", customer_service: "Atendimento", prospecting: "Prospecção", video_editing: "Edição de Vídeo", other: "Outro" };
+import { DEFAULT_CATEGORIES as categoryLabels, normalizeCategory } from "@/lib/taskCategories";
 
-export default function TaskModal({ isOpen, onClose, onSave, task, users, clients, subscriptions }) {
+export default function TaskModal({ isOpen, onClose, onSave, task, users, clients, subscriptions, customCategories = [] }) {
+    const [newCategoryMode, setNewCategoryMode] = useState(false);
+    const [newCategoryText, setNewCategoryText] = useState("");
     const [currentTask, setCurrentTask] = useState({
         title: "",
         description: "",
@@ -36,6 +38,7 @@ export default function TaskModal({ isOpen, onClose, onSave, task, users, client
     const [availableServices, setAvailableServices] = useState([]);
     const [isSaving, setIsSaving] = useState(false);
 
+    useEffect(() => { if (isOpen) setNewCategoryMode(false); }, [isOpen]);
     useEffect(() => {
         if (isOpen) {
             if (task) {
@@ -272,7 +275,30 @@ export default function TaskModal({ isOpen, onClose, onSave, task, users, client
                         
                         <div className="grid gap-2">
                             <Label htmlFor="category" className="text-white font-medium">Categoria</Label>
-                            <Select value={currentTask.category || "other"} onValueChange={(v) => handleValueChange("category", v)}>
+                            {newCategoryMode ? (
+                                <div className="flex gap-2">
+                                    <Input
+                                        autoFocus
+                                        value={newCategoryText}
+                                        onChange={(e) => setNewCategoryText(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === "Enter") { e.preventDefault(); const c = normalizeCategory(newCategoryText); if (c) handleValueChange("category", c); setNewCategoryMode(false); }
+                                            if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setNewCategoryMode(false); }
+                                        }}
+                                        placeholder="Escreva a categoria"
+                                        maxLength={40}
+                                        className="border-white/10 text-white placeholder:text-white/30 focus:border-white/25"
+                                        style={{ background: "rgba(255,255,255,0.04)" }}
+                                    />
+                                    <Button type="button" onClick={() => { const c = normalizeCategory(newCategoryText); if (c) handleValueChange("category", c); setNewCategoryMode(false); }}
+                                        disabled={!newCategoryText.trim()} className="shrink-0">OK</Button>
+                                    <Button type="button" variant="ghost" onClick={() => setNewCategoryMode(false)} className="shrink-0 text-white/60 hover:text-white">Cancelar</Button>
+                                </div>
+                            ) : (
+                            <Select value={currentTask.category || "other"} onValueChange={(v) => {
+                                if (v === "__nova__") { setNewCategoryText(""); setNewCategoryMode(true); return; }
+                                handleValueChange("category", v);
+                            }}>
                                 <SelectTrigger className="border-white/10 text-white focus:border-white/25" style={{ background: "rgba(255,255,255,0.04)" }}>
                                     <SelectValue />
                                 </SelectTrigger>
@@ -282,8 +308,18 @@ export default function TaskModal({ isOpen, onClose, onSave, task, users, client
                                             {label}
                                         </SelectItem>
                                     ))}
+                                    {[...new Set([...customCategories, ...(currentTask.category && !categoryLabels[currentTask.category] ? [currentTask.category] : [])])].map((c) => (
+                                        <SelectItem key={"c-" + c} value={c} className="text-white hover:bg-white/10">
+                                            {c}
+                                        </SelectItem>
+                                    ))}
+                                    <div className="my-1 h-px bg-white/10" />
+                                    <SelectItem value="__nova__" className="text-white/70 hover:bg-white/10">
+                                        + Nova categoria
+                                    </SelectItem>
                                 </SelectContent>
                             </Select>
+                            )}
                         </div>
                         
                         <div className="grid gap-2">

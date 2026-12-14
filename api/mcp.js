@@ -194,7 +194,7 @@ function buildServer(sb, me) {
       prazo: z.string().optional().describe('AAAA-MM-DD'),
       responsavel: z.string().optional().describe('Nome ou e-mail de alguém da equipe'),
       cliente: z.string().optional(),
-      categoria: z.enum(['social_media', 'advertising', 'design', 'customer_service', 'prospecting', 'video_editing', 'other']).optional(),
+      categoria: z.string().optional().describe('Uma de: social_media, advertising, design, customer_service, prospecting, video_editing, other — ou qualquer categoria escrita (ex.: Fotografia)'),
     },
     annotations: WR,
   }, async (a) => {
