@@ -27,7 +27,7 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   : <>{children}</>;
 
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
+  const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin, user, logout } = useAuth();
 
   // Show loading spinner while checking app public settings or auth
   if (isLoadingPublicSettings || isLoadingAuth) {
@@ -47,6 +47,20 @@ const AuthenticatedApp = () => {
       navigateToLogin();
       return null;
     }
+  }
+
+  // Conta criada com e-mail de fora da equipe: sem acesso até um admin aprovar
+  if (user?.role === 'pending') {
+    return (
+      <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, textAlign: 'center', background: '#0B0B0D' }}>
+        <div style={{ maxWidth: 380 }}>
+          <img src="/logo-mk-prata.svg" alt="MK Ads" style={{ width: 80, margin: '0 auto 28px' }} />
+          <h1 style={{ fontFamily: 'Montserrat, sans-serif', fontSize: 24, fontWeight: 700, color: '#fff', marginBottom: 10 }}>Aguardando aprovação</h1>
+          <p style={{ color: 'rgba(232,236,244,0.6)', fontSize: 14, lineHeight: 1.6 }}>Sua conta ({user.email}) foi criada, mas ainda não foi liberada pela equipe MK Ads.</p>
+          <button onClick={() => logout()} style={{ marginTop: 24, background: 'none', border: '1px solid rgba(197,203,214,0.2)', color: '#E8ECF4', borderRadius: 10, padding: '10px 18px', cursor: 'pointer' }}>Sair</button>
+        </div>
+      </div>
+    );
   }
 
   // Render the main app
