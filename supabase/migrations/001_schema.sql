@@ -1,7 +1,7 @@
 -- MK Ads Sistema 2027 — esquema do banco (gerado a partir de base44/entities)
 create extension if not exists pgcrypto;
 
-create or replace function public.mk_touch_updated() returns trigger language plpgsql as $$
+create or replace function public.mk_touch_updated() returns trigger language plpgsql set search_path = public as $$
 begin new.updated_date = now(); return new; end $$;
 
 create table if not exists public.app_settings (
@@ -380,6 +380,7 @@ begin
 end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.mk_new_user();
+revoke execute on function public.mk_new_user() from public, anon, authenticated;
 
 -- Tokens do Google Agenda ficam fora do alcance do navegador (só as funções do servidor leem)
 create table if not exists public.google_tokens (
