@@ -1,0 +1,112 @@
+{
+  "name": "SocialMediaPost",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo interno para identifica\u00e7\u00e3o do post"
+    },
+    "client_id": {
+      "type": "string",
+      "description": "ID do cliente"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "instagram",
+        "facebook",
+        "twitter",
+        "linkedin",
+        "tiktok",
+        "youtube"
+      ],
+      "description": "Plataforma de destino"
+    },
+    "post_type": {
+      "type": "string",
+      "enum": [
+        "feed_image",
+        "feed_video",
+        "reels",
+        "stories",
+        "carousel",
+        "text"
+      ],
+      "description": "Tipo de conte\u00fado do post"
+    },
+    "caption": {
+      "type": "string",
+      "description": "Legenda do post"
+    },
+    "scheduled_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora agendada para publica\u00e7\u00e3o"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "to_do",
+        "in_production",
+        "for_approval",
+        "scheduled",
+        "published",
+        "cancelled"
+      ],
+      "default": "to_do",
+      "description": "Status do post"
+    },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "item",
+          "completed"
+        ]
+      },
+      "description": "Checklist de necessidades (Briefing, Copy, Design, etc.)"
+    },
+    "media_url": {
+      "type": "string",
+      "description": "URL da m\u00eddia (imagem/v\u00eddeo)"
+    },
+    "internal_notes": {
+      "type": "string",
+      "description": "Anota\u00e7\u00f5es internas vis\u00edveis apenas para a equipe"
+    },
+    "hashtags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Hashtags do post"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "default": "medium",
+      "description": "Prioridade do post"
+    }
+  },
+  "required": [
+    "title",
+    "client_id",
+    "platform",
+    "post_type",
+    "scheduled_date"
+  ]
+}

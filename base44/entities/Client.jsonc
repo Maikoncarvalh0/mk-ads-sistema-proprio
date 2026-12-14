@@ -1,0 +1,109 @@
+{
+  "name": "Client",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome do cliente/estabelecimento"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email de contato"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Telefone de contato"
+    },
+    "company": {
+      "type": "string",
+      "description": "Nome da empresa"
+    },
+    "industry": {
+      "type": "string",
+      "enum": [
+        "retail",
+        "food",
+        "tech",
+        "healthcare",
+        "education",
+        "real_estate",
+        "automotive",
+        "other"
+      ],
+      "description": "Setor de atua\u00e7\u00e3o"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "prospect",
+        "churned"
+      ],
+      "default": "prospect",
+      "description": "Status do cliente"
+    },
+    "address": {
+      "type": "string",
+      "description": "Endere\u00e7o completo"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es sobre o cliente"
+    },
+    "monthly_budget": {
+      "type": "number",
+      "description": "Or\u00e7amento mensal do cliente"
+    },
+    "contract_start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de in\u00edcio do contrato"
+    },
+    "contract_end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de fim do contrato"
+    },
+    "payment_day": {
+      "type": "number",
+      "description": "Dia do m\u00eas para pagamento (1-31)"
+    },
+    "drive_url": {
+      "type": "string",
+      "description": "URL da pasta do Google Drive do cliente"
+    },
+    "connected_accounts": {
+      "type": "array",
+      "description": "Contas de redes sociais conectadas.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "instagram",
+              "facebook",
+              "linkedin",
+              "twitter",
+              "tiktok",
+              "youtube"
+            ]
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform",
+          "username"
+        ]
+      }
+    }
+  },
+  "required": [
+    "name",
+    "email"
+  ]
+}

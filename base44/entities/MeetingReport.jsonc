@@ -1,0 +1,79 @@
+{
+  "name": "MeetingReport",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "ID do cliente"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "ID do projeto (opcional)"
+    },
+    "meeting_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo da reuni\u00e3o"
+    },
+    "raw_notes": {
+      "type": "string",
+      "description": "Notas brutas da reuni\u00e3o (texto livre)"
+    },
+    "action_plan": {
+      "type": "array",
+      "description": "Plano de a\u00e7\u00e3o gerado pela IA",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "responsible": {
+            "type": "string"
+          },
+          "deadline": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "in_progress",
+              "done"
+            ],
+            "default": "pending"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "Resumo gerado pela IA"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "client_id",
+    "meeting_date",
+    "title"
+  ]
+}

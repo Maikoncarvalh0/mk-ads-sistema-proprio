@@ -1,0 +1,127 @@
+{
+  "name": "Event",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo do evento/compromisso"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o detalhada do evento"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "meeting",
+        "deadline",
+        "call",
+        "presentation",
+        "recording",
+        "internal",
+        "other"
+      ],
+      "default": "meeting",
+      "description": "Tipo do evento"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora de in\u00edcio"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora de t\u00e9rmino"
+    },
+    "all_day": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se \u00e9 um evento de dia inteiro"
+    },
+    "client_id": {
+      "type": "string",
+      "description": "ID do cliente relacionado (opcional)"
+    },
+    "location": {
+      "type": "string",
+      "description": "Local do evento (presencial ou link de reuni\u00e3o)"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Emails dos participantes"
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "blue",
+        "green",
+        "red",
+        "yellow",
+        "purple",
+        "pink",
+        "orange"
+      ],
+      "default": "blue",
+      "description": "Cor para identifica\u00e7\u00e3o visual"
+    },
+    "reminder_minutes": {
+      "type": "number",
+      "description": "Minutos antes para lembrete (ex: 15, 30, 60)"
+    },
+    "google_calendar_id": {
+      "type": "string",
+      "description": "ID do evento no Google Calendar (se sincronizado)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "tentative",
+        "cancelled"
+      ],
+      "default": "confirmed",
+      "description": "Status do evento"
+    },
+    "audio_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "URLs de arquivos de \u00e1udio (notas de voz)"
+    },
+    "is_recurring": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se \u00e9 um evento recorrente"
+    },
+    "recurrence_pattern": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "biweekly",
+        "monthly",
+        "yearly"
+      ],
+      "description": "Padr\u00e3o de recorr\u00eancia"
+    },
+    "recurrence_end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data final da recorr\u00eancia"
+    },
+    "parent_event_id": {
+      "type": "string",
+      "description": "ID do evento pai (se foi criado por recorr\u00eancia)"
+    }
+  },
+  "required": [
+    "title",
+    "start_date",
+    "end_date"
+  ]
+}

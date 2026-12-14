@@ -1,0 +1,22 @@
+{
+  "name": "FinancialCategory",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome da categoria financeira"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "income",
+        "expense"
+      ],
+      "description": "Tipo de categoria: entrada ou sa\u00edda"
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "name": "MonthlySchedule",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "ID do cliente"
+    },
+    "month_reference": {
+      "type": "string",
+      "description": "M\u00eas de refer\u00eancia no formato YYYY-MM"
+    },
+    "schedule_config": {
+      "type": "object",
+      "description": "Configura\u00e7\u00e3o de frequ\u00eancia de posts",
+      "properties": {
+        "posts_per_week": {
+          "type": "number",
+          "default": 3
+        },
+        "stories_per_week": {
+          "type": "number",
+          "default": 5
+        },
+        "reels_per_week": {
+          "type": "number",
+          "default": 2
+        },
+        "preferred_days": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "seg",
+              "ter",
+              "qua",
+              "qui",
+              "sex",
+              "sab",
+              "dom"
+            ]
+          }
+        },
+        "preferred_time": {
+          "type": "string",
+          "description": "Hor\u00e1rio preferencial para posts (HH:MM)"
+        }
+      }
+    },
+    "daily_content": {
+      "type": "object",
+      "description": "Conte\u00fado distribu\u00eddo por dia do m\u00eas",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "post",
+                "story",
+                "reel",
+                "carrossel",
+                "video"
+              ]
+            },
+            "platform": {
+              "type": "string",
+              "enum": [
+                "instagram",
+                "facebook",
+                "tiktok",
+                "linkedin"
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "time": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "planejado",
+                "producao",
+                "aprovacao",
+                "agendado",
+                "publicado"
+              ],
+              "default": "planejado"
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es sobre o cronograma do m\u00eas"
+    },
+    "is_locked": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se o cronograma est\u00e1 fechado/finalizado"
+    }
+  },
+  "required": [
+    "client_id",
+    "month_reference"
+  ]
+}

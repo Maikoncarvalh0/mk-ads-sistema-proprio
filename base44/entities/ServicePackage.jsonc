@@ -1,0 +1,42 @@
+{
+  "name": "ServicePackage",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome do modelo do pacote (ex: Pacote Prata, Pacote Ouro)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o opcional do pacote"
+    },
+    "price": {
+      "type": "number",
+      "description": "Pre\u00e7o do pacote"
+    },
+    "included_services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "quantity"
+        ]
+      },
+      "description": "Lista de servi\u00e7os e suas quantidades inclu\u00eddas no pacote"
+    }
+  },
+  "required": [
+    "name",
+    "price",
+    "included_services"
+  ]
+}

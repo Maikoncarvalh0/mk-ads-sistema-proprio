@@ -1,0 +1,16 @@
+{
+  "name": "MK Ads · Sistema 2027",
+  "short_name": "MK ADS",
+  "description": "Sistema de gestão para agências de marketing digital",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

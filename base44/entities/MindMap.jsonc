@@ -1,0 +1,48 @@
+{
+  "name": "MindMap",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo do mapa mental"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do mapa mental"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "color": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "N\u00f3s do mapa mental"
+    },
+    "thumbnail": {
+      "type": "string",
+      "description": "URL da imagem thumbnail do mapa"
+    }
+  },
+  "required": [
+    "title"
+  ]
+}

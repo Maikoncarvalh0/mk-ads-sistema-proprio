@@ -1,0 +1,57 @@
+{
+  "name": "ClientPackageSubscription",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "ID do cliente que contratou o pacote"
+    },
+    "package_id": {
+      "type": "string",
+      "description": "ID do modelo de pacote contratado"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de in\u00edcio do ciclo de faturamento"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "cancelled"
+      ],
+      "default": "active",
+      "description": "Status da assinatura do pacote"
+    },
+    "remaining_services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          },
+          "used": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "total",
+          "used"
+        ]
+      },
+      "description": "Contagem atual de servi\u00e7os restantes para este cliente neste ciclo"
+    }
+  },
+  "required": [
+    "client_id",
+    "package_id",
+    "start_date"
+  ]
+}

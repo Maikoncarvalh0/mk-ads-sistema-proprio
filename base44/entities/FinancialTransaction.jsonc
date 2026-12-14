@@ -1,0 +1,72 @@
+{
+  "name": "FinancialTransaction",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do lan\u00e7amento"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Valor da transa\u00e7\u00e3o"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "income",
+        "expense"
+      ],
+      "description": "Tipo de transa\u00e7\u00e3o: entrada ou sa\u00edda"
+    },
+    "category_id": {
+      "type": "string",
+      "description": "ID da categoria financeira"
+    },
+    "transaction_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data em que a transa\u00e7\u00e3o ocorreu ou foi paga"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de vencimento para contas a pagar/receber"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "paid",
+        "pending"
+      ],
+      "default": "paid",
+      "description": "Status da transa\u00e7\u00e3o"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "boleto",
+        "credit_card",
+        "debit_card",
+        "transfer",
+        "cash"
+      ],
+      "description": "Forma de pagamento"
+    },
+    "client_id": {
+      "type": "string",
+      "description": "ID do cliente associado (opcional)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es adicionais"
+    }
+  },
+  "required": [
+    "description",
+    "amount",
+    "type",
+    "category_id",
+    "transaction_date"
+  ]
+}
