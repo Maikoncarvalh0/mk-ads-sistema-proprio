@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect, useCallback } from "react";
 import MkStat, { MkStatGrid } from '@/components/mk/MkStat';
 import { base44 } from "@/api/base44Client";
@@ -27,6 +28,7 @@ function ClientCard({ client, projects, tasks, reports, onSelect }) {
   const initials = client.name.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const colors = ["from-[#5B6B8C] to-[#3F4C66]", "from-[#5B6B8C] to-pink-600", "from-amber-500 to-orange-600", "from-emerald-500 to-teal-600", "from-rose-500 to-red-600"];
   const colorIdx = client.name.charCodeAt(0) % colors.length;
+
 
   return (
     <button
@@ -92,8 +94,8 @@ function GestaoClientesPage() {
   const [isMeetingModalOpen, setIsMeetingModalOpen] = useState(false);
   const [newProject, setNewProject] = useState({ name: "", description: "" });
 
-  const loadAll = useCallback(async () => {
-    setIsLoading(true);
+  const loadAll = useCallback(async (silent = false) => {
+    if (!silent) setIsLoading(true);
     const [c, p, t, r, u] = await Promise.all([
       base44.entities.Client.list(),
       base44.entities.Project.list(),
@@ -106,6 +108,10 @@ function GestaoClientesPage() {
   }, []);
 
   useEffect(() => { loadAll(); }, [loadAll]);
+
+  // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+
+  useLiveRefresh(["clients", "projects", "project_tasks", "meeting_reports"], () => loadAll(true));
 
   const handleCreateProject = async () => {
     if (!newProject.name.trim() || !selectedClient) return;

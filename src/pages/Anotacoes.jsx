@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Note } from '@/entities/Note';
 import { Plus, Search, ClipboardEdit, StickyNote } from 'lucide-react';
@@ -43,8 +44,8 @@ function AnotacoesPage() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const fetchNotes = async () => {
-    setIsLoading(true);
+  const fetchNotes = async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const data = await Note.list('-updated_date');
       setNotes(data);
@@ -53,6 +54,10 @@ function AnotacoesPage() {
   };
 
   useEffect(() => { fetchNotes(); }, []);
+
+  // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+
+  useLiveRefresh(["notes"], () => fetchNotes(true));
 
   // Filtered notes
   const filtered = useMemo(() => {
@@ -106,6 +111,7 @@ function AnotacoesPage() {
     setSelectedNote(null);
     fetchNotes();
   };
+
 
   return (
     <div style={{ display: 'flex', gap: 18, height: '100%', minHeight: 0 }}>

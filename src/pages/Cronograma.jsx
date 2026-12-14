@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect } from 'react';
 import { Event } from '@/entities/Event';
 import { Client } from '@/entities/Client';
@@ -55,6 +56,8 @@ function CronogramaPage() {
     fetchData();
     // Don't check connection on mount to avoid errors
   }, []);
+  // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+  useLiveRefresh(["events", "clients"], () => fetchData(true));
 
   const checkGoogleConnection = async () => {
     try {
@@ -144,8 +147,8 @@ function CronogramaPage() {
     }
   };
 
-  const fetchData = async () => {
-    setIsLoading(true);
+  const fetchData = async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const [eventsData, clientsData, usersData] = await Promise.all([
         Event.list('-start_date'),
@@ -285,6 +288,7 @@ function CronogramaPage() {
       </div>
     );
   }
+
 
   return (
     <PullToRefresh onRefresh={fetchData}>

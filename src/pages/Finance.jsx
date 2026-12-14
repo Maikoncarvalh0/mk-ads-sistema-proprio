@@ -1,4 +1,5 @@
 
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect, useMemo } from 'react';
 import { FinancialTransaction } from '@/entities/FinancialTransaction';
 import { FinancialCategory } from '@/entities/FinancialCategory';
@@ -44,8 +45,8 @@ function FinancePage() {
     });
     const [showFilters, setShowFilters] = useState(false);
 
-    const fetchData = async () => {
-        setIsLoading(true);
+    const fetchData = async (silent = false) => {
+        if (!silent) setIsLoading(true);
         try {
             const [transData, catData, clientData] = await Promise.all([
                 FinancialTransaction.list('-transaction_date'),
@@ -65,6 +66,8 @@ function FinancePage() {
     useEffect(() => {
         fetchData();
     }, []);
+    // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+    useLiveRefresh(["financial_transactions", "financial_categories", "clients"], () => fetchData(true));
 
     const handleSaveTransaction = async (dataFromModal) => {
         // A responsabilidade desta função é formatar os dados para a API e enviá-los.
@@ -193,6 +196,7 @@ function FinancePage() {
 
     const mkSel = { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: 10, color: 'rgba(255,255,255,0.75)', fontSize: '0.875rem' };
     const mkSelC = { background: 'rgba(17,18,22,0.97)', backdropFilter: 'blur(16px)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: 12 };
+
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, animation: 'blurReveal 0.55s cubic-bezier(0.22,1,0.36,1) both' }}>

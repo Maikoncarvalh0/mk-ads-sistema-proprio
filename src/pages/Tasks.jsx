@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect, useCallback } from "react";
 import ReactDOM from "react-dom";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
@@ -69,7 +70,7 @@ function TasksPage() {
         data: null
     });
 
-    const fetchData = useCallback(async (forceRefresh = false) => {
+    const fetchData = useCallback(async (forceRefresh = false, silent = false) => {
         const now = Date.now();
         const cacheAge = dataCache.timestamp ? now - dataCache.timestamp : Infinity;
         const cacheIsValid = cacheAge < 30000;
@@ -85,7 +86,7 @@ function TasksPage() {
             return;
         }
 
-        setIsLoading(true);
+        if (!silent) setIsLoading(true);
         try {
             const data = await fetchAllTasksData();
             setTasks(data.tasks);
@@ -104,6 +105,8 @@ function TasksPage() {
     useEffect(() => { 
         fetchData(); 
     }, [fetchData]);
+    // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+    useLiveRefresh(["tasks", "clients", "client_package_subscriptions", "profiles"], () => fetchData(true, true));
 
     const sendTaskNotification = async (taskData, isNewTask = true) => {
         if (!taskData.assigned_to) return;
@@ -395,6 +398,7 @@ Equipe MK ADS
     const mkSelectStyle = { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: 10, color: 'rgba(255,255,255,0.75)', fontSize: '0.875rem', minHeight: 40 };
     const mkSelectContent = { background: 'rgba(17,18,22,0.97)', backdropFilter: 'blur(16px)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: 12 };
     const mkSelectItem = { color: 'rgba(255,255,255,0.75)', fontSize: '0.875rem' };
+
 
     return (
         <PullToRefresh onRefresh={() => fetchData(true)}>

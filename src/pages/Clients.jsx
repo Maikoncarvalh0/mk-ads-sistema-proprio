@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect } from "react";
 import { Client } from "@/entities/Client";
 import { Plus, Edit, Trash, MoreHorizontal, Phone, Mail, Search, Filter } from "lucide-react";
@@ -30,6 +31,7 @@ const MonoBadge = ({ children, variant = 'default' }) => {
     danger:  { background: 'rgba(252,165,165,0.08)', color: 'rgba(252,165,165,0.80)', border: '1px solid rgba(252,165,165,0.18)' },
     success: { background: 'rgba(134,239,172,0.08)', color: 'rgba(134,239,172,0.80)', border: '1px solid rgba(134,239,172,0.18)' },
   };
+
   return (
     <span style={{
       ...styles[variant],
@@ -63,6 +65,10 @@ function ClientsPage() {
 
   useEffect(() => { loadClients(); }, []);
 
+  // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+
+  useLiveRefresh(["clients"], () => loadClients(true));
+
   useEffect(() => {
     let filtered = clients;
     if (searchTerm) {
@@ -76,8 +82,8 @@ function ClientsPage() {
     setFilteredClients(filtered);
   }, [clients, searchTerm, statusFilter]);
 
-  const loadClients = async () => {
-    setIsLoading(true);
+  const loadClients = async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       setClients(await Client.list('-created_date'));
     } catch {} finally { setIsLoading(false); }

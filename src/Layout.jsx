@@ -6,6 +6,7 @@ import { Notification } from "@/entities/Notification";
 import { AppSettings } from "@/entities/AppSettings";
 import UserAvatar from "@/components/mk/UserAvatar";
 import { supabase } from "@/lib/supabase";
+import { startLive } from "@/lib/live";
 import AvatarUploadDialog from "@/components/mk/AvatarUploadDialog";
 import { Task } from "@/entities/Task";
 import { Client } from "@/entities/Client";
@@ -285,6 +286,11 @@ export default function Layout({ children, currentPageName }) {
   };
 
   const [avatarOpen, setAvatarOpen] = useState(false);
+  // Tempo real: uma conexão para o sistema todo enquanto estiver logado
+  useEffect(() => {
+    if (!user?.id) return;
+    return startLive();
+  }, [user?.id]);
   // Quantos cadastros esperam aprovação (só para admin)
   const [pendingCount, setPendingCount] = useState(0);
   useEffect(() => {

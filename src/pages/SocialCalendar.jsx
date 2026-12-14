@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect, useMemo } from 'react';
 import { SocialMediaPost } from '@/entities/SocialMediaPost';
 import { Client } from '@/entities/Client';
@@ -30,8 +31,8 @@ function SocialCalendarPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
 
-  const fetchData = async () => {
-    setIsLoading(true);
+  const fetchData = async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const [postsData, clientsData] = await Promise.all([
         SocialMediaPost.list('-scheduled_date'),
@@ -49,6 +50,8 @@ function SocialCalendarPage() {
   useEffect(() => {
     fetchData();
   }, []);
+  // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+  useLiveRefresh(["social_media_posts", "clients"], () => fetchData(true));
 
   const calendarDays = useMemo(() => {
     const monthStart = startOfMonth(currentMonth);
@@ -132,6 +135,7 @@ function SocialCalendarPage() {
       </div>
     );
   }
+
 
   return (
     <div className="p-4 md:p-8 text-white flex flex-col h-full">

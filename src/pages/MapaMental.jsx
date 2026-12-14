@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect } from 'react';
 import { MindMap } from '@/entities/MindMap';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
@@ -23,6 +24,7 @@ function MapPreview({ map }) {
   const maxX = Math.max(...entries.map(([, p]) => p.x + p.w));
   const maxY = Math.max(...entries.map(([, p]) => p.y + NODE_H));
   const scale = Math.min(1, 320 / (maxX - minX), 110 / maxY);
+
 
   return (
     <div style={{ height: 120, position: 'relative', overflow: 'hidden', background: '#0B0B0D', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
@@ -74,7 +76,11 @@ function MapaMentalPage() {
 
   useEffect(() => { loadMaps(); }, []);
 
-  const loadMaps = async () => {
+  // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+
+  useLiveRefresh(["mind_maps"], () => loadMaps(true));
+
+  const loadMaps = async (silent = false) => {
     try {
       const data = await MindMap.list('-created_date');
       setMaps(data);

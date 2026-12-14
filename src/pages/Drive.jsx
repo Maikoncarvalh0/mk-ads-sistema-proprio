@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect } from "react";
 import { Client } from "@/entities/Client";
 import withAuth from "../components/auth/withAuth";
@@ -15,9 +16,11 @@ function DrivePage() {
     useEffect(() => {
         loadClients();
     }, []);
+    // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+    useLiveRefresh(["clients"], () => loadClients(true));
 
-    const loadClients = async () => {
-        setIsLoading(true);
+    const loadClients = async (silent = false) => {
+        if (!silent) setIsLoading(true);
         try {
             const clientsData = await Client.list('-created_date');
             setClients(clientsData);
@@ -58,6 +61,7 @@ function DrivePage() {
             </div>
         );
     }
+
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, animation: 'blurReveal 0.55s cubic-bezier(0.22,1,0.36,1) both' }}>

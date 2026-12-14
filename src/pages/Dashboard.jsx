@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect } from "react";
 import { Client } from "@/entities/Client";
 import { Task } from "@/entities/Task";
@@ -118,7 +119,11 @@ function Dashboard() {
 
   useEffect(() => { loadData(); }, []);
 
-  const loadData = async () => {
+  // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+
+  useLiveRefresh(["clients", "tasks", "social_media_posts"], () => loadData(true));
+
+  const loadData = async (silent = false) => {
     try {
       const [c, t, p] = await Promise.all([Client.list(), Task.list("-created_date"), SocialMediaPost.list()]);
       setClients(c); setTasks(t); setSocialPosts(p);
@@ -161,6 +166,7 @@ function Dashboard() {
       </div>
     );
   }
+
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

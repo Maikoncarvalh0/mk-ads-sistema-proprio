@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect } from 'react';
 import { MonthlySchedule } from '@/entities/MonthlySchedule';
 import { Client } from '@/entities/Client';
@@ -92,6 +93,8 @@ function CronogramaMensalPage() {
       loadSchedule();
     }
   }, [selectedClient, currentMonth]);
+  // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+  useLiveRefresh(["monthly_schedules", "clients"], () => loadSchedule(true));
 
   const loadClients = async () => {
     try {
@@ -102,8 +105,8 @@ function CronogramaMensalPage() {
     }
   };
 
-  const loadSchedule = async () => {
-    setIsLoading(true);
+  const loadSchedule = async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const monthRef = format(currentMonth, 'yyyy-MM');
       const schedules = await MonthlySchedule.filter({
@@ -463,6 +466,7 @@ Gere um relatório completo, profissional e bem estruturado.`;
       </div>
     );
   }
+
 
   return (
     <div className="p-4 md:p-8 text-white">

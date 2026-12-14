@@ -1,3 +1,4 @@
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import MkStat, { MkStatGrid } from '@/components/mk/MkStat';
@@ -46,8 +47,12 @@ function ReportsPage() {
 
   useEffect(() => { loadData(); }, []);
 
-  const loadData = async () => {
-    setIsLoading(true);
+  // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+
+  useLiveRefresh(["tasks", "clients", "profiles"], () => loadData(true));
+
+  const loadData = async (silent = false) => {
+    if (!silent) setIsLoading(true);
     try {
       const [tasksData, usersData, clientsData] = await Promise.allSettled([
         Task.list('-created_date'),
@@ -115,6 +120,7 @@ function ReportsPage() {
     { label: 'Média/Dia',          value: totalTasksCompleted > 0 ? Math.round(totalTasksCompleted / 7 * 10) / 10 : 0,              icon: TrendingUp  },
     { label: 'Média/Usuário',      value: userStats.length > 0 && totalTasksCompleted > 0 ? Math.round(totalTasksCompleted / userStats.filter(u => u.totalTasks > 0).length) : 0, icon: Calendar },
   ];
+
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16, animation: 'blurReveal 0.55s cubic-bezier(0.22,1,0.36,1) both' }}>

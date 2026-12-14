@@ -1,4 +1,5 @@
 
+import { useLiveRefresh } from '@/lib/live';
 import React, { useState, useEffect } from "react";
 import { ServicePackage } from "@/entities/ServicePackage";
 import { Client } from "@/entities/Client";
@@ -55,8 +56,12 @@ function PackagesPage() {
 
     useEffect(() => { loadData(); }, []);
 
-    const loadData = async () => {
-        setIsLoading(true);
+    // Tempo real: recarrega em silêncio quando outra pessoa (ou o Claude) muda algo
+
+    useLiveRefresh(["service_packages", "client_package_subscriptions", "clients"], () => loadData(true));
+
+    const loadData = async (silent = false) => {
+        if (!silent) setIsLoading(true);
         try {
             const [packagesData, clientsData, subsData] = await Promise.all([
                 ServicePackage.list(), Client.list(), ClientPackageSubscription.list()
@@ -167,6 +172,7 @@ function PackagesPage() {
 
     const getClientName = (id) => clients.find(c => c.id === id)?.name || 'N/A';
     const getPackageName = (id) => packages.find(p => p.id === id)?.name || 'N/A';
+
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 40, animation: 'blurReveal 0.55s cubic-bezier(0.22,1,0.36,1) both' }}>
