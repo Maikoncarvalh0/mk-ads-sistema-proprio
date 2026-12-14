@@ -399,14 +399,6 @@ Equipe MK ADS
     return (
         <PullToRefresh onRefresh={() => fetchData(true)}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, animation: 'blurReveal 0.55s cubic-bezier(0.22,1,0.36,1) both' }}>
-            {isLoading && !isFirstLoad && (
-                <div style={{ position: 'fixed', top: 80, right: 16, zIndex: 50 }}>
-                    <div style={{ background: 'rgba(17,18,22,0.90)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: 10, padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <span className="mk-spinner mk-spinner-sm" />
-                        <span style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.60)' }}>Atualizando...</span>
-                    </div>
-                </div>
-            )}
 
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
