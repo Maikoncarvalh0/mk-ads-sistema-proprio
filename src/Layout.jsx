@@ -5,6 +5,7 @@ import { User } from "@/entities/User";
 import { Notification } from "@/entities/Notification";
 import { AppSettings } from "@/entities/AppSettings";
 import UserAvatar from "@/components/mk/UserAvatar";
+import { supabase } from "@/lib/supabase";
 import AvatarUploadDialog from "@/components/mk/AvatarUploadDialog";
 import { Task } from "@/entities/Task";
 import { Client } from "@/entities/Client";
@@ -109,7 +110,7 @@ const pageNames = {
   Packages: 'Pacotes', Reports: 'Relatórios',
   Finance: 'Financeiro', Anotacoes: 'Anotações',
   Drive: 'Drive', MapaMental: 'Mapa Mental', Settings: 'Configurações',
-  GestaoClientes: 'Gestão de Projetos',
+  GestaoClientes: 'Gestão de Projetos', Equipe: 'Equipe', ConectarClaude: 'Conectar Claude',
 };
 
 // ─── NavItem — Uiverse glass button style ─────────────────────────────────────
@@ -124,6 +125,9 @@ const NavItem = ({ item, isActive }) => (
           <item.icon className="w-[15px] h-[15px]" />
         </span>
         <span className="truncate flex-1">{item.title}</span>
+        {item.badge > 0 && (
+          <span style={{ minWidth: 18, height: 18, padding: '0 5px', borderRadius: 9, background: '#FCA5A5', color: '#0B0B0D', fontSize: 10.5, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{item.badge}</span>
+        )}
         {isActive && <ChevronRight className="w-3 h-3 ml-auto opacity-50 flex-shrink-0" />}
       </div>
     </div>
@@ -280,6 +284,13 @@ export default function Layout({ children, currentPageName }) {
   };
 
   const [avatarOpen, setAvatarOpen] = useState(false);
+  // Quantos cadastros esperam aprovação (só para admin)
+  const [pendingCount, setPendingCount] = useState(0);
+  useEffect(() => {
+    if (user?.role !== 'admin') return;
+    supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'pending')
+      .then(({ count }) => setPendingCount(count || 0));
+  }, [user?.role, location.pathname]);
   const pageTitle = pageNames[currentPageName] ?? currentPageName ?? 'Painel';
 
   return (
@@ -370,7 +381,9 @@ export default function Layout({ children, currentPageName }) {
               <SidebarGroup>
                 <SidebarGroupContent>
                   <SidebarMenu className="space-y-0.5">
-                    {navGroups.map((group, gi) => (
+                    {[...navGroups, ...(user?.role === 'admin' ? [{ label: 'Conta', items: [
+                      { title: 'Equipe', url: createPageUrl('Equipe'), icon: Users, badge: pendingCount },
+                    ] }] : [])].map((group, gi) => (
                       <div key={group.label} className="mb-1">
                         <p className="mk-nav-group">
                           <span className="n">{String(gi + 1).padStart(2, '0')}</span> {group.label}

@@ -15,6 +15,7 @@ import CronogramaMensal from './pages/CronogramaMensal';
 import GoogleCallback from './pages/GoogleCallback';
 import MapaMental from './pages/MapaMental';
 import GestaoClientes from './pages/GestaoClientes';
+import Equipe from './pages/Equipe';
 
 export const PAGES = {
     "Dashboard": Dashboard,
@@ -32,6 +33,7 @@ export const PAGES = {
     "GoogleCallback": GoogleCallback,
     "MapaMental": MapaMental,
     "GestaoClientes": GestaoClientes,
+    "Equipe": Equipe,
 }
 
 export const pagesConfig = {
