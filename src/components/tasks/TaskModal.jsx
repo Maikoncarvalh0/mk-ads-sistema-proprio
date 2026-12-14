@@ -276,7 +276,7 @@ export default function TaskModal({ isOpen, onClose, onSave, task, users, client
                         <div className="grid gap-2">
                             <Label htmlFor="category" className="text-white font-medium">Categoria</Label>
                             {newCategoryMode ? (
-                                <div className="flex gap-2">
+                                <div className="grid gap-2">
                                     <Input
                                         autoFocus
                                         value={newCategoryText}
@@ -287,12 +287,14 @@ export default function TaskModal({ isOpen, onClose, onSave, task, users, client
                                         }}
                                         placeholder="Escreva a categoria"
                                         maxLength={40}
-                                        className="border-white/10 text-white placeholder:text-white/30 focus:border-white/25"
+                                        className="w-full border-white/10 text-white placeholder:text-white/30 focus:border-white/25"
                                         style={{ background: "rgba(255,255,255,0.04)" }}
                                     />
-                                    <Button type="button" onClick={() => { const c = normalizeCategory(newCategoryText); if (c) handleValueChange("category", c); setNewCategoryMode(false); }}
-                                        disabled={!newCategoryText.trim()} className="shrink-0">OK</Button>
-                                    <Button type="button" variant="ghost" onClick={() => setNewCategoryMode(false)} className="shrink-0 text-white/60 hover:text-white">Cancelar</Button>
+                                    <div className="flex gap-2">
+                                        <Button type="button" size="sm" onClick={() => { const c = normalizeCategory(newCategoryText); if (c) handleValueChange("category", c); setNewCategoryMode(false); }}
+                                            disabled={!newCategoryText.trim()} className="flex-1">OK</Button>
+                                        <Button type="button" size="sm" variant="ghost" onClick={() => setNewCategoryMode(false)} className="flex-1 text-white/60 hover:text-white">Cancelar</Button>
+                                    </div>
                                 </div>
                             ) : (
                             <Select value={currentTask.category || "other"} onValueChange={(v) => {
