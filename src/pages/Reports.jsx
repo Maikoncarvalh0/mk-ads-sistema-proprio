@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import MkStat, { MkStatGrid } from '@/components/mk/MkStat';
+import UserAvatar from '@/components/mk/UserAvatar';
 import { BarChart3, Calendar, CheckCircle, Clock, User as UserIcon, TrendingUp } from 'lucide-react';
 import { format, startOfWeek, endOfWeek, isWithinInterval, subWeeks } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -168,9 +169,7 @@ function ReportsPage() {
             {/* User header */}
             <div style={{ padding: '16px 20px', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 40, height: 40, borderRadius: 11, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.80)', fontWeight: 700, fontSize: '0.9375rem', flexShrink: 0 }}>
-                  {userStat.name.charAt(0).toUpperCase()}
-                </div>
+                <UserAvatar email={userStat.email} user={{ full_name: userStat.name }} size={44} />
                 <div>
                   <p style={{ fontWeight: 700, color: 'rgba(255,255,255,0.90)', fontSize: '0.9375rem', letterSpacing: '-0.02em' }}>{userStat.name}</p>
                   <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.35)', marginTop: 1 }}>{userStat.email}</p>

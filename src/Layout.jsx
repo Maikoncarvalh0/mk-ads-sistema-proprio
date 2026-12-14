@@ -4,6 +4,8 @@ import { createPageUrl } from "@/utils";
 import { User } from "@/entities/User";
 import { Notification } from "@/entities/Notification";
 import { AppSettings } from "@/entities/AppSettings";
+import UserAvatar from "@/components/mk/UserAvatar";
+import AvatarUploadDialog from "@/components/mk/AvatarUploadDialog";
 import { Task } from "@/entities/Task";
 import { Client } from "@/entities/Client";
 import { Note } from "@/entities/Note";
@@ -21,6 +23,7 @@ import {
   BarChart3,
   DollarSign,
   Settings,
+  Camera,
   Bell,
   Search,
   ChevronDown,
@@ -276,7 +279,7 @@ export default function Layout({ children, currentPageName }) {
     catch { window.location.href = '/'; }
   };
 
-  const userInitial = user?.full_name?.charAt(0)?.toUpperCase() ?? 'M';
+  const [avatarOpen, setAvatarOpen] = useState(false);
   const pageTitle = pageNames[currentPageName] ?? currentPageName ?? 'Painel';
 
   return (
@@ -386,16 +389,11 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Footer */}
             <SidebarFooter style={{ borderTop: '1px solid rgba(255,255,255,0.07)', padding: '12px' }}>
-              <NavItem
-                item={{ title: 'Configurações', url: createPageUrl('Settings'), icon: Settings }}
-                isActive={location.pathname === createPageUrl('Settings')}
-              />
-
               {/* User card */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
-                    className="w-full mt-2 flex items-center gap-2.5 p-2.5 rounded-lg transition-all duration-200"
+                    className="w-full flex items-center gap-2.5 p-2.5 rounded-lg transition-all duration-200"
                     style={{
                       background: 'rgba(255,255,255,0.03)',
                       border: '1px solid rgba(255,255,255,0.09)',
@@ -409,16 +407,7 @@ export default function Layout({ children, currentPageName }) {
                       e.currentTarget.style.borderColor = 'rgba(255,255,255,0.09)';
                     }}
                   >
-                    {/* Monochrome avatar */}
-                    <div
-                      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 font-bold text-sm"
-                      style={{
-                        background: 'rgba(255,255,255,0.10)',
-                        border: '1px solid rgba(255,255,255,0.14)',
-                        color: 'rgba(255,255,255,0.90)',
-                      }}>
-                      {userInitial}
-                    </div>
+                    <UserAvatar user={user} size={36} />
                     <div className="flex-1 text-left min-w-0">
                       <p className="text-sm font-medium truncate leading-tight" style={{ color: 'rgba(255,255,255,0.85)' }}>
                         {user?.full_name ?? 'Maikon Vilela'}
@@ -434,6 +423,13 @@ export default function Layout({ children, currentPageName }) {
                   style={{ background: 'rgba(17,18,22,0.97)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.10)' }}>
                   <DropdownMenuLabel className="text-xs" style={{ color: 'rgba(255,255,255,0.40)' }}>Conta</DropdownMenuLabel>
                   <DropdownMenuSeparator style={{ background: 'rgba(255,255,255,0.06)' }} />
+                  <DropdownMenuItem
+                    onClick={() => setAvatarOpen(true)}
+                    className="cursor-pointer flex items-center gap-2"
+                    style={{ color: 'rgba(232,236,244,0.85)' }}
+                  >
+                    <Camera className="w-4 h-4" /> Alterar foto
+                  </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={handleLogout}
                     className="cursor-pointer flex items-center gap-2"
@@ -742,16 +738,10 @@ export default function Layout({ children, currentPageName }) {
                   </DropdownMenuContent>
                 </DropdownMenu>
 
-                {/* User avatar (header) */}
-                <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm flex-shrink-0"
-                  style={{
-                    background: 'rgba(255,255,255,0.08)',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    color: 'rgba(255,255,255,0.90)',
-                  }}>
-                  {userInitial}
-                </div>
+                {/* Foto do usuário (header) — clique para trocar */}
+                <button onClick={() => setAvatarOpen(true)} title="Alterar foto de perfil" style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>
+                  <UserAvatar user={user} size={34} />
+                </button>
               </div>
             </header>
 
@@ -783,6 +773,14 @@ export default function Layout({ children, currentPageName }) {
             </footer>
 
             <BottomTabBar />
+            {user && (
+              <AvatarUploadDialog
+                open={avatarOpen}
+                onOpenChange={setAvatarOpen}
+                user={user}
+                onSaved={(url) => setUser((u) => ({ ...u, avatar_url: url }))}
+              />
+            )}
           </main>
         </div>
       </SidebarProvider>

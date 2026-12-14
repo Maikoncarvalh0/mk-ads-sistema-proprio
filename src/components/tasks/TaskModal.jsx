@@ -1,3 +1,4 @@
+import UserAvatar from "@/components/mk/UserAvatar";
 import React, { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogClose } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -221,7 +222,7 @@ export default function TaskModal({ isOpen, onClose, onSave, task, users, client
                                     <SelectItem value={null} className="text-white hover:bg-white/10">Ninguém</SelectItem>
                                     {users.map(user => (
                                         <SelectItem key={user.email} value={user.email} className="text-white hover:bg-white/10">
-                                            {user.full_name}
+                                            <span className="flex items-center gap-2"><UserAvatar user={user} size={22} radius={11} />{user.full_name}</span>
                                         </SelectItem>
                                     ))}
                                 </SelectContent>

@@ -216,7 +216,8 @@ export const SCHEMA = {
     "columns": {
       "full_name": "text",
       "email": "text",
-      "role": "text"
+      "role": "text",
+      "avatar_url": "text"
     }
   }
 };

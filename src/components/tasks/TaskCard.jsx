@@ -1,4 +1,5 @@
 
+import UserAvatar from "@/components/mk/UserAvatar";
 import React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Clock, Edit, Trash2 } from "lucide-react";
@@ -182,15 +183,7 @@ export default function TaskCard({ task, onEdit, onDelete }) {
           </div>
 
           {task.assigned_to && (
-            <div style={{
-              width: 24, height: 24, borderRadius: '50%',
-              background: 'rgba(255,255,255,0.10)',
-              border: '1px solid rgba(255,255,255,0.16)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.75)',
-            }}>
-              {task.assigned_to.charAt(0).toUpperCase()}
-            </div>
+            <UserAvatar email={task.assigned_to} size={32} radius={16} />
           )}
         </div>
       </div>
