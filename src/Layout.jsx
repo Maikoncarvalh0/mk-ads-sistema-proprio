@@ -778,7 +778,7 @@ export default function Layout({ children, currentPageName }) {
                 open={avatarOpen}
                 onOpenChange={setAvatarOpen}
                 user={user}
-                onSaved={(url) => setUser((u) => ({ ...u, avatar_url: url }))}
+                onSaved={(data) => setUser((u) => ({ ...u, ...data }))}
               />
             )}
           </main>
